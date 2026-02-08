@@ -1,0 +1,162 @@
+[
+  {
+    "role": "user",
+    "content": "Qual a população de Belo Horizonte em 2010?",
+    "timestamp": "2026-02-01T21:38:01.319932",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, a população de Belo Horizonte em 2010 era de 2.375.444 habitantes.",
+    "timestamp": "2026-02-01T21:38:06.673003",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT populacao FROM populacao WHERE nm_mun = 'Belo Horizonte' AND ano = 2010",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual o PIB per capita de Itabirito?",
+    "timestamp": "2026-02-01T21:38:13.325670",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Olá! Com base nas informações disponíveis, o PIB per capita de Itabirito é de **R$ 126.859,47**.",
+    "timestamp": "2026-02-01T21:38:18.651181",
+    "metadata": {
+      "table": "pibvab",
+      "sql": "SELECT pib_per_capita_rs FROM pibvab WHERE nm_mun = 'Itabirito' ORDER BY ano DESC LIMIT 1",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Quais municípios têm campus do IFMG?",
+    "timestamp": "2026-02-01T21:38:23.107061",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, os municípios que possuem campus do IFMG são:\n\n*   Itabirito\n*   João Monlevade\n*   Ouro Branco\n*   Ouro Preto\n*   Arcos\n*   Bambuí\n*   Belo Horizonte\n*   Betim\n*   Bom Despacho\n*   Piumhi",
+    "timestamp": "2026-02-01T21:38:30.220344",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT DISTINCT nm_mun, campi_ifmg FROM populacao WHERE campi_ifmg != '0' AND campi_ifmg IS NOT NULL",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Quais os setores econômicos com mais empregos nos municípios da base?",
+    "timestamp": "2026-02-01T21:38:41.055682",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, os setores econômicos com mais empregos nos municípios são:\n\n1.  **Administração Pública**, com 7.386.684 empregos.\n2.  **Comércio**, com 5.474.311 empregos.\n3.  **Atividades Administrativas**, com 4.086.184 empregos.\n4.  **Indústrias de Transformação**, com 3.294.308 empregos.\n5.  **Construção**, com 3.002.631 empregos.",
+    "timestamp": "2026-02-01T21:38:48.345464",
+    "metadata": {
+      "table": "emprenda",
+      "sql": "SELECT secao, SUM(numero_empregos) AS total_empregos FROM emprenda GROUP BY secao ORDER BY total_empregos DESC LIMIT 5",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual município da base teve o maior PIB em 2010?",
+    "timestamp": "2026-02-01T21:38:52.157883",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, o município que teve o maior PIB em 2010 foi Belo Horizonte, com um valor de R$ 59.203.074,09.",
+    "timestamp": "2026-02-01T21:38:55.820633",
+    "metadata": {
+      "table": "pibvab",
+      "sql": "SELECT nm_mun, pib FROM pibvab WHERE ano = 2010 ORDER BY pib DESC LIMIT 1",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual a população total dos municípios?",
+    "timestamp": "2026-02-01T21:38:59.742188",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Desculpe, mas só posso responder perguntas relacionadas aos dados de APLs de Minas Gerais disponíveis no meu banco de dados.\n\nIMPORTANTE: Minha base de dados contempla apenas os municípios no entorno dos campi do IFMG, e não todos os municípios de Minas Gerais.\n\nMinhas áreas de conhecimento são:\n- Dados populacionais de municípios\n- Informações sobre empreendimentos e empregos\n- Dados econômicos (PIB, VAB)\n\nPode reformular sua pergunta ou fazer outra relacionada a esses temas?\n",
+    "timestamp": "2026-02-01T21:39:10.288042",
+    "metadata": {
+      "table": null,
+      "sql": null,
+      "success": false
+    }
+  },
+  {
+    "role": "user",
+    "content": "Quantos estabelecimentos industriais existem em Contagem?",
+    "timestamp": "2026-02-01T21:39:18.164387",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, não conseguimos encontrar um número específico para estabelecimentos industriais em Contagem. Parece que essa informação não está detalhada em nossos dados no momento.",
+    "timestamp": "2026-02-01T21:39:30.126520",
+    "metadata": {
+      "table": "emprenda",
+      "sql": "SELECT SUM(e.numero_estabelecimentos) FROM emprenda AS e JOIN populacao AS p ON CAST(e.cd_mun AS INTEGER) = p.cd_mun WHERE p.nm_mun = 'Contagem' AND e.secao = 'INDÚSTRIA' AND e.ano = (SELECT MAX(e2.ano) FROM emprenda AS e2 JOIN populacao AS p2 ON CAST(e2.cd_mun AS INTEGER) = p2.cd_mun WHERE p2.nm_mun = 'Contagem' AND e2.secao = 'INDÚSTRIA')",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual município tem o maior VAB na Agropecuária?",
+    "timestamp": "2026-02-01T21:39:41.286925",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, o município com o maior VAB na Agropecuária é **Santo Antônio do Monte**, com um valor de **R$ 247.697,58** no ano de 2020.",
+    "timestamp": "2026-02-01T21:39:46.713971",
+    "metadata": {
+      "table": "pibvab",
+      "sql": "SELECT nm_mun, valor_agropecuaria, ano FROM pibvab WHERE valor_agropecuaria = (SELECT MAX(valor_agropecuaria) FROM pibvab)",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Ouro Preto tem IFMG?",
+    "timestamp": "2026-02-01T21:40:03.404934",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Sim! Com base nas informações disponíveis, Ouro Preto possui 1 campus do IFMG.",
+    "timestamp": "2026-02-01T21:40:07.706192",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT campi_ifmg FROM populacao WHERE nm_mun = 'Ouro Preto' LIMIT 1",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual a área de Ouro Preto?",
+    "timestamp": "2026-02-01T21:40:17.279833",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, a área de Ouro Preto é de 1.245.865,0 km².",
+    "timestamp": "2026-02-01T21:40:26.788710",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT area_km2 FROM populacao WHERE nm_mun = 'Ouro Preto' LIMIT 1",
+      "success": true
+    }
+  }
+]

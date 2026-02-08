@@ -1,0 +1,210 @@
+[
+  {
+    "role": "user",
+    "content": "Qual a população de Belo Horizonte em 2010?",
+    "timestamp": "2026-02-08T11:05:53.468660",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "De acordo com nossos dados, a população de Belo Horizonte em 2010 era de 2.375.444 habitantes.",
+    "timestamp": "2026-02-08T11:05:56.825925",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT populacao FROM populacao WHERE nm_mun = 'Belo Horizonte' AND ano = 2010",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual o PIB per capita de Itabirito?",
+    "timestamp": "2026-02-08T11:06:05.629261",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Olá! Com base nas informações disponíveis, o PIB per capita de Itabirito é de **R$ 126.859,47**.",
+    "timestamp": "2026-02-08T11:06:11.363796",
+    "metadata": {
+      "table": "pibvab",
+      "sql": "SELECT pib_per_capita_rs FROM pibvab WHERE nm_mun = 'Itabirito' ORDER BY ano DESC LIMIT 1",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Quais municípios têm campus do IFMG?",
+    "timestamp": "2026-02-08T11:06:18.995817",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, os municípios que possuem campus do IFMG são:\n\n*   Arcos\n*   Bambuí\n*   Belo Horizonte\n*   Betim\n*   Bom Despacho\n*   Congonhas\n*   Conselheiro Lafaiete\n*   Formiga\n*   Governador Valadares\n*   Ibirité\n*   Ipatinga\n*   Itabirito\n*   João Monlevade\n*   Ouro Branco\n*   Ouro Preto\n*   Piumhi\n*   Ponte Nova\n*   Ribeirão das Neves\n*   Sabará\n*   Santa Luzia\n*   São João Evangelista",
+    "timestamp": "2026-02-08T11:06:25.113465",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT nm_mun FROM populacao WHERE campi_ifmg = '1'",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Quais os setores econômicos com mais empregos nos municípios da base?",
+    "timestamp": "2026-02-08T11:06:31.858127",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis sobre os municípios, os setores econômicos com mais empregos são:\n\n1.  **Administração Pública**, que lidera com um total de 7.386.684 empregos.\n2.  Em segundo lugar, o setor de **Comércio**, com 5.474.311 empregos.\n3.  As **Atividades Administrativas** vêm em terceiro, registrando 4.086.184 empregos.\n\nOutros setores que também se destacam com um grande número de empregos são as **Indústrias de Transformação**, com 3.294.308 empregos, e a **Construção**, com 3.002.631 empregos.",
+    "timestamp": "2026-02-08T11:06:37.196993",
+    "metadata": {
+      "table": "emprenda",
+      "sql": "SELECT secao, SUM(numero_empregos) AS total_empregos FROM emprenda GROUP BY secao ORDER BY total_empregos DESC",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual município da base teve o maior PIB em 2010?",
+    "timestamp": "2026-02-08T11:06:47.270669",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, o município que teve o maior PIB em 2010 foi Belo Horizonte, com um valor de R$ 59.203.074,09.",
+    "timestamp": "2026-02-08T11:06:51.328373",
+    "metadata": {
+      "table": "pibvab",
+      "sql": "SELECT nm_mun, pib FROM pibvab WHERE ano = 2010 ORDER BY pib DESC LIMIT 1",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual a população total dos municípios?",
+    "timestamp": "2026-02-08T11:06:56.353142",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, a população total dos municípios é de 23.285.394 pessoas.",
+    "timestamp": "2026-02-08T11:07:01.942639",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT SUM(populacao) FROM populacao",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual a área territorial de Congonhas?",
+    "timestamp": "2026-02-08T11:07:10.096815",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, a área territorial de Congonhas é de 304.067,0 km².",
+    "timestamp": "2026-02-08T11:07:14.910635",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT area_km2 FROM populacao WHERE nm_mun = 'Congonhas'",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual município tem o maior VAB na Agropecuária?",
+    "timestamp": "2026-02-08T11:07:18.657406",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, o município com o maior VAB na Agropecuária é **Santo Antônio do Monte**.",
+    "timestamp": "2026-02-08T11:07:22.589216",
+    "metadata": {
+      "table": "pibvab",
+      "sql": "SELECT nm_mun FROM pibvab ORDER BY valor_agropecuaria DESC LIMIT 1",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual a população de Santa Luzia?",
+    "timestamp": "2026-02-08T11:07:47.466751",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, a população de Santa Luzia é de 219.132 habitantes.",
+    "timestamp": "2026-02-08T11:07:52.673390",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT populacao FROM populacao WHERE nm_mun = 'Santa Luzia' ORDER BY ano DESC LIMIT 1",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual a área de Santa Luzia?",
+    "timestamp": "2026-02-08T11:08:05.989121",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "De acordo com as informações disponíveis, a área de Santa Luzia é de 235.205,0 km².",
+    "timestamp": "2026-02-08T11:08:09.972386",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT area_km2 FROM populacao WHERE nm_mun = 'Santa Luzia'",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual a população de Ouro Preto?",
+    "timestamp": "2026-02-08T11:08:20.487582",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações disponíveis, a população de Ouro Preto é de 74.821 habitantes.",
+    "timestamp": "2026-02-08T11:08:26.932853",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT populacao FROM populacao WHERE nm_mun = 'Ouro Preto' ORDER BY ano DESC LIMIT 1",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Qual a área de Ouro Preto?",
+    "timestamp": "2026-02-08T11:08:39.092427",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Com base nas informações que temos, a área indicada é de 1.245.865,0 km². No entanto, é importante mencionar que este valor é bastante grande para um município e pode, na verdade, corresponder à área de um estado ou de uma região mais ampla.",
+    "timestamp": "2026-02-08T11:08:47.479916",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT area_km2 FROM populacao WHERE nm_mun = 'Ouro Preto'",
+      "success": true
+    }
+  },
+  {
+    "role": "user",
+    "content": "Ibirité possui campus do IFMG?",
+    "timestamp": "2026-02-08T11:09:05.411901",
+    "metadata": {}
+  },
+  {
+    "role": "assistant",
+    "content": "Sim, com base nas informações disponíveis, Ibirité possui um campus do IFMG.",
+    "timestamp": "2026-02-08T11:09:09.262944",
+    "metadata": {
+      "table": "populacao",
+      "sql": "SELECT campi_ifmg FROM populacao WHERE nm_mun = 'Ibirité'",
+      "success": true
+    }
+  }
+]

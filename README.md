@@ -1,4 +1,4 @@
-# Chatbot APL - Assistente Inteligente para Dados de APLs
+# Chatbot APL - Assistente Inteligente para Dados de APLs dos Municípios no entorno do IFMG
 
 🤖 Chatbot especializado em consultar dados de Arranjos Produtivos Locais (APLs) de Minas Gerais usando inteligência artificial.
 

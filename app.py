@@ -171,7 +171,7 @@ def display_logo():
     if LOGO_PATH.exists():
         col1, col2, col3 = st.columns([1, 2, 1])
         with col2:
-            st.image(str(LOGO_PATH), use_column_width=True)
+            st.image(str(LOGO_PATH), use_container_width=True)
     else:
         st.markdown(f"<h1 class='main-title'>🤖 {CHATBOT_NAME}</h1>", unsafe_allow_html=True)
         st.markdown(f"<p class='subtitle'>{CHATBOT_DESCRIPTION}</p>", unsafe_allow_html=True)
